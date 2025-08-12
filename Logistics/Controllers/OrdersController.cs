@@ -23,7 +23,7 @@ namespace Logistics.Controllers
         {
             return await _context.Orders
                 .Include(o => o.Customer)      // Lấy thông tin người đặt
-                .Include(o => o.OrderDetails)  // Lấy chi tiết đơn hàng
+                .Include(o => o.Service)  // Lấy  đơn hàng
                 .ToListAsync();
         }
 
@@ -33,7 +33,7 @@ namespace Logistics.Controllers
         {
             var order = await _context.Orders
                 .Include(o => o.Customer)
-                .Include(o => o.OrderDetails)
+                .Include(o => o.Service)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (order == null)

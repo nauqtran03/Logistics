@@ -14,10 +14,16 @@ namespace Logistics.Datas
         public DbSet<Notifications> Notifications { get; set; }
         public DbSet<OrderDetail> orderDetails { get; set; }
         public DbSet<Customers> Customers { get; set; }
+        public DbSet<Roles> Roles { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<Roles>().HasData(
+                new Roles { Id = 1, Name = "Admin" },
+                new Roles { Id = 2, Name = "Customer" },
+                new Roles { Id = 3, Name = "Driver" }
+            );
             // Quan hệ 1 Driver - nhiều Orders
             modelBuilder.Entity<Orders>()
                 .HasOne(o => o.Driver)
